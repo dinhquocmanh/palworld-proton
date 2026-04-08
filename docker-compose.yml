@@ -1,0 +1,22 @@
+services:
+  palworld:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: palworld-proton:local
+    container_name: palworld-test
+    restart: no
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      APP_ID: 2394010
+      PORT: 8211
+      PLAYERS: 32
+      AUTO_UPDATE: "0"
+      VALIDATE: "0"
+      INSTALL_MODS: "0"
+      CURSEFORGE_MODS: "1"
+      PUBLIC_LOBBY: "1"
+    ports:
+      - "8211:8211/udp"
+    volumes:
+      - ./data:/home/container
